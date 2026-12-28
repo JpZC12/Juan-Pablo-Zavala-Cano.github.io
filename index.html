@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Kernl — Agenda Cero Fugas para Clínicas | Estudiantes Tec de Monterrey</title>
+  <meta name="description" content="Kernl, iniciativa de estudiantes de Ingeniería del Tecnológico de Monterrey. Asistente oficial de WhatsApp que responde en segundos, agenda en Google Calendar y reduce inasistencias en clínicas de León y Querétaro." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f62fe;
+      --accent-dark: #0043ce;
+      --success: #047857;
+      --badge-bg: #dbeafe;
+      --badge-text: #1e40af;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111827;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --border: #1f2937;
+        --accent: #3b82f6;
+        --accent-dark: #2563eb;
+        --success: #34d399;
+        --badge-bg: #1e3a8a;
+        --badge-text: #bfdbfe;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
+    header {
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .brand { font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; }
+    .badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.85rem 1.4rem;
+      border-radius: 10px;
+      border: 0;
+      cursor: pointer;
+    }
+    .btn:hover, .btn:focus-visible { background: var(--accent-dark); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: var(--border); }
+    .hero { padding: 4rem 0 3rem; text-align: center; }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      line-height: 1.12;
+      margin: 1rem auto;
+      max-width: 18ch;
+      letter-spacing: -0.03em;
+    }
+    .lead { color: var(--muted); max-width: 60ch; margin: 0 auto 2rem; font-size: 1.1rem; }
+    .cta-row { display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap; }
+    section { padding: 3rem 0; }
+    h2 { font-size: 1.75rem; margin-bottom: 1.25rem; letter-spacing: -0.02em; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+    .card.featured { border: 2px solid var(--accent); }
+    .price { font-size: 2rem; font-weight: 800; margin: 0.5rem 0; }
+    .price small { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+    ul { padding-left: 1.15rem; margin: 0.75rem 0 1.25rem; }
+    li { margin-bottom: 0.4rem; }
+    .roi-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      align-items: center;
+    }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.35rem; }
+    input[type="number"] {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .roi-result { font-size: 1.85rem; font-weight: 800; color: var(--success); margin: 0; }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    summary { font-weight: 600; cursor: pointer; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">Kernl</div>
+      <span class="badge">Iniciativa de estudiantes de Ingeniería · Tecnológico de Monterrey</span>
+      <a class="btn" href="#demo">Ver Demo 2 min</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">León, Gto. · Próximamente Querétaro</span>
+      <h1>Deja de perder pacientes por WhatsApp fuera de horario</h1>
+      <p class="lead">
+        Instalamos en 24–48 horas un asistente oficial en el WhatsApp de tu clínica que responde precios,
+        agenda citas directo en tu Google Calendar sin empalmes y envía recordatorios automáticos para reducir inasistencias.
+      </p>
+      <div class="cta-row">
+        <a class="btn" id="demo" href="https://wa.me/524778397811?text=Hola%20Kernl,%20quiero%20ver%20la%20demo%20de%202%20minutos%20para%20mi%20cl%C3%ADnica" target="_blank" rel="noopener">
+          Solicitar Demo en Vivo (WhatsApp)
+        </a>
+        <a class="btn btn-outline" href="#planes">Ver Planes y Precios</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="beneficios">
+      <h2 id="beneficios">Qué resuelve Kernl en tu consultorio desde la semana 1</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Respuesta en &lt; 10 segundos 24/7</h3>
+          <p>Atiende pacientes a las 9 PM o en domingo con los precios y políticas exactas de tu clínica, sin inventar información ni dar consejos médicos.</p>
+        </article>
+        <article class="card">
+          <h3>Agenda en Google Calendar sin empalmes</h3>
+          <p>Consulta tu disponibilidad real, aparta el horario del paciente y manda recordatorios 24 h y 2 h antes para frenar los <em>no-shows</em>.</p>
+        </article>
+        <article class="card">
+          <h3>100% propiedad de tu clínica</h3>
+          <p>Usamos la API oficial de WhatsApp (Meta) y tus propias cuentas de Google. Cero riesgo de bloqueo, cero plazos forzosos y derivación a humano en 1 clic.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="roi">
+      <h2 id="roi">¿Cuánto dinero pierdes hoy por respuestas tardías?</h2>
+      <div class="roi-box">
+        <div>
+          <label for="ticket">Valor promedio de 1 paciente nuevo (MXN)</label>
+          <input id="ticket" type="number" value="1800" min="300" step="100" />
+        </div>
+        <div>
+          <label for="lost">Pacientes perdidos al mes fuera de horario</label>
+          <input id="lost" type="number" value="6" min="1" max="100" />
+        </div>
+        <div>
+          <span style="font-size:0.9rem;color:var(--muted);">Ingreso recuperable estimado / mes</span>
+          <p class="roi-result" id="roi-output">$10,800 MXN</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="planes" aria-labelledby="titulo-planes">
+      <h2 id="titulo-planes">Planes transparentes (+ IVA, sin plazo forzoso)</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="badge">Lanzamiento León · Máx. 3 cupos</span>
+          <h3>Cupo Fundador</h3>
+          <p class="price">$3,500 <small>MXN activación</small></p>
+          <p><strong>$2,500 MXN/mes</strong> a partir del Mes 2 (a cambio de testimonio real).</p>
+          <ul>
+            <li>WhatsApp oficial Meta Cloud API</li>
+            <li>Catálogo de FAQs editable en Google Sheets</li>
+            <li>Agendamiento en Google Calendar + recordatorios</li>
+            <li>Instalación en 24–48 horas</li>
+          </ul>
+          <a class="btn btn-outline" href="#demo">Apartar Cupo Fundador</a>
+        </article>
+
+        <article class="card featured">
+          <span class="badge">Más elegido</span>
+          <h3>Plan Base — Agenda Cero Fugas</h3>
+          <p class="price">$3,500 <small>MXN / mes</small></p>
+          <p>Activación única: <strong>$6,000 MXN</strong> (50% anticipo SPEI, 50% al entregar).</p>
+          <ul>
+            <li>1 número de WhatsApp Business oficial</li>
+            <li>Hasta 30 FAQs y precios en Google Sheets</li>
+            <li>Agenda anti-solapamiento en Google Calendar</li>
+            <li>Recordatorios automáticos 24 h y 2 h antes</li>
+            <li>Botón de derivación inmediata a recepción</li>
+          </ul>
+          <a class="btn" href="#demo">Agendar Demo 10 min</a>
+        </article>
+
+        <article class="card">
+          <span class="badge">Clínicas multi-doctor</span>
+          <h3>Plan Pro — Kernl Growth</h3>
+          <p class="price">$6,000 <small>MXN / mes</small></p>
+          <p>Activación única: <strong>$10,000 MXN</strong> · Opción Anualidad 10x12.</p>
+          <ul>
+            <li>Todo lo del Plan Base</li>
+            <li>Seguimiento automático a cotizaciones</li>
+            <li>Reactivación de pacientes inactivos</li>
+            <li>Integración Instagram DM + CRM en Sheets</li>
+            <li>Reporte mensual de citas y métricas</li>
+          </ul>
+          <a class="btn btn-outline" href="#demo">Cotizar Plan Pro</a>
+        </article>
+      </div>
+      <p style="color:var(--muted);font-size:0.9rem;margin-top:1rem;">
+        *Para garantizar la privacidad y propiedad total de tus datos, las cuentas de Meta, Google y automatización se configuran a nombre de tu clínica (la mayoría de clínicas operan dentro de los niveles gratuitos o con consumo directo mínimo).
+      </p>
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">Preguntas frecuentes</h2>
+      <details>
+        <summary>¿Reemplaza a mi recepcionista?</summary>
+        <p>No. Le quita el 80% de preguntas repetitivas (precios, ubicación, horarios) y atiende noches y fines de semana para que ella brinde mejor atención en sala.</p>
+      </details>
+      <details>
+        <summary>¿Hay riesgo de que WhatsApp bloquee mi número?</summary>
+        <p>No. Usamos exclusivamente la API oficial de WhatsApp Business de Meta, nunca emuladores ni bots no oficiales de WhatsApp Web.</p>
+      </details>
+      <details>
+        <summary>¿Cómo puedo actualizar mis precios o promociones?</summary>
+        <p>Solo editas una fila en tu hoja de Google Sheets y el asistente toma los nuevos precios en segundos, sin programar nada.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>Kernl</strong> · Iniciativa de estudiantes de Ingeniería del Tecnológico de Monterrey · León, Guanajuato.<br />
+      WhatsApp: <a href="https://wa.me/524778397811" style="color:inherit;">477 839 7811</a> · Correo: <a href="mailto:juanpablozavalacano@gmail.com" style="color:inherit;">juanpablozavalacano@gmail.com</a>
+    </div>
+  </footer>
+
+  <script>
+    const ticketEl = document.getElementById('ticket');
+    const lostEl = document.getElementById('lost');
+    const outEl = document.getElementById('roi-output');
+    function updateROI() {
+      const total = Math.max(0, Number(ticketEl.value || 0)) * Math.max(0, Number(lostEl.value || 0));
+      outEl.textContent = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 }).format(total) + ' MXN';
+    }
+    ticketEl.addEventListener('input', updateROI);
+    lostEl.addEventListener('input', updateROI);
+  </script>
+</body>
+</html>
