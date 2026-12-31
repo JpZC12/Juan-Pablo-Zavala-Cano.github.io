@@ -1,1 +1,1 @@
-# Juan Pablo Zavala Cano - Mechanical Engineering Student, Tecnológico de Monterrey 
+# Juan Pablo Zavala Cano - Mechanical Engineering Student Tecnológico de Monterrey 
